@@ -1,0 +1,18 @@
+column_name,data_type,description,source,transformation_or_derivation,notes_or_concerns
+movieId,int64,Unique identifier for each movie.,movies_metadata.csv,Copied as provided and used to join with rating summaries.,Used as the primary key. One row per movie.
+tmdbId,int64,Unique identifier for each movie in the TMDB dataset.,movies_metadata.csv,Copied as provided and used to join with credits and keywords.,Used as the join key for credits and keywords.
+title,str,Movie title.,movies_metadata.csv,Copied as provided.,Different movies can have the same title.
+original_language,str,Language of the movie.,movies_metadata.csv,Copied as provided.,Stored as language code.
+release_year,int64,Year the movie was released.,movies_metadata.csv,Copied as provided.,Can be used to compare movies by release year.
+runtime,float64,Movie running time in minutes.,movies_metadata.csv,Removed 20 movies with a recorded runtime of zero before joining.,The retained runtime values are in minutes.
+budget_clean,Int32,Recorded production budget after cleaning.,"movies_metadata.csv, budget column",Replaced recorded zeros with missing values.,"Zero budgets were treated as unknown. Missing for 4,423 movies."
+revenue_clean,float64,Recorded movie revenue after cleaning.,"movies_metadata.csv, revenue column",Replaced recorded zeros with missing values.,"Zero revenues were treated as unknown. Missing for 4,302 movies."
+popularity,float64,Recorded movie popularity score.,movies_metadata.csv,Copied as provided.,Higher values indicate greater popularity on TMDB.
+primary_genre,str,Single genre label assigned to the movie in the source data.,movies_metadata.csv,Copied from the provided primary_genre column.,Assigns each movie with a genre label to one group for comparison.
+genres_list,str,Genres assigned to the movie.,movies_metadata.csv,Copied from the provided genres_list column.,Can be used to analyze the distribution of genres across movies.
+director,str,Director name recorded in the curated credits.,credits_curated.csv,"Trimmed whitespace, treated blanks as missing, and left-joined on tmdbId.",Movies with missing directors are included in the ABT.
+top_cast,str,Names of the main actors listed for the movie.,"credits_curated.csv, top_cast column","Trimmed spaces, treated blank values as missing, and joined using tmdbId.",Actor names are separated by |. Blank when no cast names are available.
+user_rating_count,Int64,Number of MovieLens ratings recorded for the movie.,ratings.csv,Counted rating rows by movieId before joining.,Missing for movies with no matching MovieLens rating summary.
+average_user_rating,float64,Mean MovieLens rating for the movie on a 0.5 to 5.0 scale.,"ratings.csv, rating column",Averaged ratings by movieId before joining.,Use user_rating_count to see how many ratings the average represents.
+atleast_20_ratings,boolean,Whether the movie has at least 20 MovieLens ratings.,"ABT, user_rating_count column",Set to True for 20 or more ratings and False otherwise.,Determines whether high_user_rating is defined.
+high_user_rating,Int64,Whether the movie has an average user rating of 3.75 or higher.,"ABT, average_user_rating column",Set to 1 for movies with an average rating of 3.75 or higher and 0 otherwise.,Only defined for movies with at least 20 ratings.
